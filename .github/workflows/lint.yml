@@ -29,7 +29,7 @@ jobs:
       - name: shellcheck
         run: |
           shellcheck --version
-          shellcheck bootstrap.sh verify.sh postgres/init-databases.sh .devcontainer/post-create.sh
+          shellcheck release-images.sh bootstrap.sh verify.sh postgres/init-databases.sh .devcontainer/post-create.sh
 
       - name: actionlint
         run: actionlint
@@ -49,6 +49,6 @@ jobs:
           push: never
           # One && chain: a multi-line runCmd only fails on its last command.
           runCmd: >-
-            shellcheck bootstrap.sh verify.sh postgres/init-databases.sh .devcontainer/post-create.sh
+            shellcheck release-images.sh bootstrap.sh verify.sh postgres/init-databases.sh .devcontainer/post-create.sh
             && actionlint
             && docker compose --env-file .env.example config -q

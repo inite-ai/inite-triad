@@ -158,3 +158,13 @@ so the whole stack can run inside it (pick 4 cores / 8 GB).
 
 AGPL-3.0, like the services it runs. If the Triad is useful to you, a star on the services
 you run helps the project.
+
+## What the CI run tested
+
+The two native runners pull the released service images first. If Docker Hub
+cannot supply them, the run reports a distribution warning and builds all
+three images locally from the exact release tags and reviewed commits in
+`release-images.sh`. The job summary distinguishes this run from a successful
+registry pull. Update the commit list with the version pins. An unmatched
+tag stops the build. No fallback image is published. The same Compose stack,
+bootstrap and verification run on each architecture.
